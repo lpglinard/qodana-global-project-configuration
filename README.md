@@ -57,6 +57,8 @@ the base.
   and reports success, and without a profile name it would run the smaller `qodana.starter` profile.
 - `bootstrap: sh scripts/qodana-bootstrap.sh`, the same line the base sets, repeated for the same reason as the
   profile name.
+- The base's `failureConditions` (the quality gate), if the repository wants the gate enforced even when the
+  global configuration fails to load. Without it, such a scan has no gate and reports success.
 - `scripts/qodana-bootstrap.sh`: everything the repository needs before the analysis. Every stack needs some
   preparation, and only this script differs between them: installing the npm packages for Angular,
   `flutter pub get` for Flutter, putting the JaCoCo report where Qodana reads it for Quarkus. It runs where the

@@ -21,3 +21,17 @@ profile:
 # line in the repository's own qodana.yaml, because a scan that cannot load the global configuration
 # continues without it.
 bootstrap: sh scripts/qodana-bootstrap.sh
+
+# The quality gate: when a value is crossed the scan exits with code 255 and the CI job fails. The
+# merge is per value: a repository's own qodana.yaml can change any single value (for example
+# `severityThresholds: high: 0`) and keeps the others from here.
+failureConditions:
+  severityThresholds:
+    # A critical problem fails the scan. High and lower are reported but do not fail it.
+    critical: 0
+  testCoverageThresholds:
+    # Coverage in percent. fresh: the code in the pull request, measured only in pull request mode.
+    # total: the whole project. Coverage reaches Qodana through the repository's
+    # scripts/qodana-bootstrap.sh.
+    fresh: 60
+    total: 50
